@@ -1,0 +1,242 @@
+/* =========================================================
+   Design Tokens — Apple-Inspired Modern Colourful Library
+   Frosted glass surfaces, generous whitespace, system palette
+   Optimized for Sinhala Unicode readability
+   ========================================================= */
+
+:root {
+  /* Fonts — Apple-crisp UI + premier Sinhala typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Sinhala', 'Inter', 'Iskoola Pota', 'Nirmala UI', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans Sinhala', 'Noto Serif Sinhala', 'Inter', 'Iskoola Pota', system-ui, sans-serif;
+  --font-serif: 'Noto Serif Sinhala', 'Noto Sans Sinhala', 'Iskoola Pota', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+  /* Apple Light Palette */
+  --bg-page: #F5F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EFEFF4;
+  --bg-sidebar: rgba(246, 246, 249, 0.82);
+  --bg-elevated: rgba(255, 255, 255, 0.92);
+  --bg-glass: rgba(251, 251, 253, 0.78);
+
+  --text-primary: #1D1D1F;
+  --text-secondary: #515154;
+  --text-muted: #6E6E73;
+  --text-inverse: #FFFFFF;
+
+  --border-subtle: rgba(29, 29, 31, 0.08);
+  --border-strong: rgba(29, 29, 31, 0.14);
+
+  /* Colourful Apple System Accents */
+  --accent: #0071E3;          /* Apple Blue */
+  --accent-hover: #0060C2;
+  --accent-soft: rgba(0, 113, 227, 0.10);
+  --accent-text: #0066CC;
+
+  --crimson: #D62856;         /* Apple Pink/Crimson */
+  --crimson-soft: rgba(214, 40, 86, 0.10);
+  --crimson-text: #B81D46;
+
+  --indigo: #5856D6;          /* Apple Indigo */
+  --indigo-soft: rgba(88, 86, 214, 0.10);
+  --indigo-text: #4644B8;
+
+  --gold: #C97A08;            /* Apple Amber/Orange */
+  --gold-soft: rgba(255, 149, 0, 0.13);
+  --gold-text: #9E5E00;
+
+  --teal: #0B7F94;            /* Apple Teal */
+  --teal-soft: rgba(48, 176, 199, 0.14);
+  --teal-text: #086778;
+
+  --plum: #9338C2;            /* Apple Purple */
+  --plum-soft: rgba(175, 82, 222, 0.11);
+  --plum-text: #7A29A3;
+
+  --amber: #A15200;
+  --amber-soft: rgba(255, 149, 0, 0.11);
+  --amber-border: rgba(217, 119, 6, 0.28);
+
+  --success: #1D8A44;
+  --success-soft: rgba(52, 199, 89, 0.14);
+  --danger: #D70015;
+  --danger-soft: rgba(255, 59, 48, 0.12);
+
+  --mark-bg: rgba(255, 204, 0, 0.42);
+  --mark-text: #1D1D1F;
+
+  /* Apple Soft Elevation */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.14), 0 0 1px rgba(0, 0, 0, 0.08);
+
+  /* Layout & Continuous Radii */
+  --header-h: 60px;
+  --sidebar-w: 312px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+
+  /* Reading Defaults (Medium) */
+  --read-size: 1.04rem;
+  --read-leading: 1.92;
+  --read-max: 780px;
+
+  /* Apple Spring-like Easing */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease);
+  --t-med: 280ms var(--spring);
+}
+
+/* Apple Dark Theme — True Dark + Elevated Slate Glass */
+[data-theme="dark"] {
+  --bg-page: #000000;
+  --bg-surface: #1C1C1E;
+  --bg-surface-alt: #2C2C2E;
+  --bg-sidebar: rgba(24, 24, 26, 0.82);
+  --bg-elevated: rgba(34, 34, 36, 0.90);
+  --bg-glass: rgba(20, 20, 22, 0.78);
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #C7C7CC;
+  --text-muted: #98989F;
+  --text-inverse: #000000;
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --accent-text: #64B2FF;
+
+  --crimson: #FF375F;
+  --crimson-soft: rgba(255, 55, 95, 0.18);
+  --crimson-text: #FF6B8A;
+
+  --indigo: #5E5CE6;
+  --indigo-soft: rgba(94, 92, 230, 0.20);
+  --indigo-text: #9492FF;
+
+  --gold: #FF9F0A;
+  --gold-soft: rgba(255, 159, 10, 0.18);
+  --gold-text: #FFC15C;
+
+  --teal: #40C8E0;
+  --teal-soft: rgba(64, 200, 224, 0.17);
+  --teal-text: #74DAF0;
+
+  --plum: #BF5AF2;
+  --plum-soft: rgba(191, 90, 242, 0.18);
+  --plum-text: #D997FA;
+
+  --amber: #FFB340;
+  --amber-soft: rgba(255, 159, 10, 0.14);
+  --amber-border: rgba(255, 159, 10, 0.34);
+
+  --success: #30D158;
+  --success-soft: rgba(48, 209, 88, 0.16);
+  --danger: #FF453A;
+  --danger-soft: rgba(255, 69, 58, 0.16);
+
+  --mark-bg: rgba(255, 214, 10, 0.38);
+  --mark-text: #FFFFFF;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36), 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.50), 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Font size preferences */
+[data-font-size="sm"] { --read-size: 0.94rem; --read-leading: 1.84; }
+[data-font-size="md"] { --read-size: 1.04rem; --read-leading: 1.92; }
+[data-font-size="lg"] { --read-size: 1.16rem; --read-leading: 1.96; }
+[data-font-size="xl"] { --read-size: 1.28rem; --read-leading: 2.02; }
+
+/* Reading width preferences */
+[data-reading-width="narrow"] { --read-max: 640px; }
+[data-reading-width="normal"] { --read-max: 780px; }
+[data-reading-width="wide"]   { --read-max: 960px; }
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+mark {
+  background: var(--mark-bg);
+  color: var(--mark-text);
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 12px;
+  z-index: 200;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }

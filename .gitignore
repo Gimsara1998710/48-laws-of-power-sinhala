@@ -1,0 +1,10 @@
+# Exclude large source PDF from the repo
+*.pdf
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+.vercel/

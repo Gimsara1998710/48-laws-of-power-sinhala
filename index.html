@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="light" data-font-size="md" data-reading-width="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>බලයේ නීති 48 — සිංහල ඩිජිටල් අධ්‍යයන පුස්තකාලය</title>
+  <meta name="description" content="රොබට් ග්‍රීන්ගේ The 48 Laws of Power ග්‍රන්ථයේ පෙරවදන සහ සියලුම නීති 48, සරල හා නිවැරදි සිංහලෙන්, ශබ්දකෝෂය, සෙවුම් පහසුකම් සහ ප්‍රශ්නාවලි සමඟ.">
+  <meta name="theme-color" content="#0071E3">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Sinhala & Latin Webfonts (with graceful Unicode system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ප්‍රධාන අන්තර්ගතයට යන්න</a>
+
+  <!-- Reading progress bar -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="site-header" role="banner">
+    <div class="header-left">
+      <button class="icon-btn sidebar-toggle" id="sidebar-toggle" type="button" aria-label="පරිච්ඡේද මෙනුව විවෘත කරන්න" aria-controls="sidebar" aria-expanded="false">
+        <span data-icon="menu"></span>
+      </button>
+      <a href="#/" class="brand" aria-label="මුල් පිටුවට යන්න">
+        <img src="./assets/icon.svg" alt="" class="brand-mark" width="32" height="32">
+        <div class="brand-text">
+          <span class="brand-title">බලයේ නීති 48</span>
+          <span class="brand-sub">සිංහල අධ්‍යයන පුස්තකාලය</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger" id="search-trigger" type="button" aria-label="සෙවුම විවෘත කරන්න (/)">
+        <span data-icon="search"></span>
+        <span class="search-trigger-text">පරිච්ඡේද, නීති හෝ පද සොයන්න...</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+    </div>
+
+    <nav class="header-right" aria-label="ඉක්මන් ක්‍රියා">
+      <a href="#/glossary" class="nav-pill" data-nav="glossary" title="ශබ්දකෝෂය">
+        <span data-icon="book"></span>
+        <span class="nav-pill-label">ශබ්දකෝෂය</span>
+      </a>
+      <a href="#/bookmarks" class="nav-pill" data-nav="bookmarks" title="සුරැකුම්">
+        <span data-icon="bookmark"></span>
+        <span class="nav-pill-label">සුරැකුම්</span>
+      </a>
+      <a href="#/stats" class="nav-pill" data-nav="stats" title="ප්‍රගතිය">
+        <span data-icon="chart"></span>
+        <span class="nav-pill-label">ප්‍රගතිය</span>
+      </a>
+      <button class="icon-btn" id="reader-settings-btn" type="button" aria-label="කියවීමේ සැකසුම්" aria-haspopup="true" aria-expanded="false" aria-controls="reader-settings-popover" title="කියවීමේ සැකසුම්">
+        <span data-icon="type"></span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="තේමාව මාරු කරන්න" title="ආලෝක / අඳුරු තේමාව">
+        <span id="theme-icon" data-icon="moon"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Reader Settings Popover -->
+  <div class="settings-popover" id="reader-settings-popover" role="dialog" aria-label="කියවීමේ සැකසුම්" hidden>
+    <div class="popover-section">
+      <div class="popover-label">අකුරු ප්‍රමාණය</div>
+      <div class="segmented-control" role="group" aria-label="අකුරු ප්‍රමාණය">
+        <button type="button" data-font-btn="sm">කුඩා</button>
+        <button type="button" data-font-btn="md">මධ්‍යම</button>
+        <button type="button" data-font-btn="lg">විශාල</button>
+        <button type="button" data-font-btn="xl">ඉතා විශාල</button>
+      </div>
+    </div>
+    <div class="popover-section">
+      <div class="popover-label">කියවීමේ පළල</div>
+      <div class="segmented-control" role="group" aria-label="කියවීමේ පළල">
+        <button type="button" data-width-btn="narrow">පටු</button>
+        <button type="button" data-width-btn="normal">සාමාන්‍ය</button>
+        <button type="button" data-width-btn="wide">පුළුල්</button>
+      </div>
+    </div>
+    <div class="popover-section">
+      <div class="popover-label">තේමාව</div>
+      <div class="segmented-control" role="group" aria-label="තේමාව">
+        <button type="button" data-theme-btn="light">ආලෝක</button>
+        <button type="button" data-theme-btn="dark">අඳුරු</button>
+      </div>
+    </div>
+    <div class="popover-hint">
+      යතුරුපුවරු කෙටිමං: <kbd>/</kbd> සෙවුම • <kbd>←</kbd> <kbd>→</kbd> මාතෘකා මාරුව • <kbd>Esc</kbd> වසන්න
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="පරිච්ඡේද සහ මාතෘකා නාමාවලිය">
+      <div class="sidebar-head">
+        <div class="sidebar-head-title">
+          <span>පටුන</span>
+          <span class="sidebar-count" id="sidebar-count">0 / 49</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="මෙනුව වසන්න">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+
+      <div class="sidebar-filter-wrap">
+        <input type="search" id="sidebar-filter" class="sidebar-filter" placeholder="නීතියක් හෝ අංකයක් සොයන්න..." aria-label="පටුනේ පෙරන්න">
+      </div>
+
+      <div class="sidebar-quick-links">
+        <a href="#/" class="sidebar-quick-link" data-nav="home">
+          <span data-icon="home"></span> මුල් පිටුව
+        </a>
+        <button type="button" class="sidebar-quick-link" id="random-topic-btn">
+          <span data-icon="shuffle"></span> අහඹු පාඩමක්
+        </button>
+      </div>
+
+      <div class="sidebar-progress-box" id="sidebar-progress-box">
+        <div class="sidebar-progress-row">
+          <span>සමස්ත ප්‍රගතිය</span>
+          <strong id="sidebar-progress-pct">0%</strong>
+        </div>
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-chapters" id="sidebar-chapters" aria-label="පරිච්ඡේද ලැයිස්තුව">
+        <!-- Populated dynamically -->
+      </nav>
+    </aside>
+
+    <!-- Main View Container -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="loading-state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>පුස්තකාලය පූරණය වෙමින් පවතී...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="search-modal" role="dialog" aria-modal="true" aria-label="ගෝලීය සෙවුම" hidden>
+    <div class="search-modal-card">
+      <div class="search-modal-input-row">
+        <span data-icon="search" class="search-modal-icon"></span>
+        <input type="search" id="search-modal-input" placeholder="සිංහල හෝ ඉංග්‍රීසි වචනයක් ලියන්න... (උදා: ගැලීලියෝ, reputation, බලය)" autocomplete="off">
+        <button type="button" class="icon-btn" id="search-modal-close" aria-label="සෙවුම වසන්න">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="search-modal-results" id="search-modal-results">
+        <p class="search-empty-hint">පරිච්ඡේද, නීති, උපමා, ඓතිහාසික කථා සහ පද සෙවීමට වචනයක් ලියන්න.</p>
+      </div>
+      <div class="search-modal-footer">
+        <span><kbd>Enter</kbd> සම්පූර්ණ ප්‍රතිඵල පිටුව</span>
+        <span><kbd>Esc</kbd> වසන්න</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="ඉහළට යන්න" hidden>
+    <span data-icon="arrowUp"></span>
+  </button>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
